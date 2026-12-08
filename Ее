@@ -1,10 +1,77 @@
--- CREATE TABLE products (--     id INT PRIMARY KEY AUTO_INCREMENT,--     product_name VARCHAR(100),--     price DECIMAL(10,2),--     stock INT-- );
--- CREATE TABLE students (--     id INT PRIMARY KEY AUTO_INCREMENT,--     student_name VARCHAR(100),--     score INT-- );
--- CREATE TABLE employees (--     id INT PRIMARY KEY AUTO_INCREMENT,--     employee_name VARCHAR(100),--     salary DECIMAL(10,2),--     commission DECIMAL(10,2)-- );
--- CREATE TABLE orders (--     id INT PRIMARY KEY AUTO_INCREMENT,--     order_id VARCHAR(20),--     status VARCHAR(20),--     total DECIMAL(10,2),--     order_date DATE-- );
--- CREATE TABLE tasks (--     id INT PRIMARY KEY AUTO_INCREMENT,--     task_name VARCHAR(100),--     priority VARCHAR(10),--     created_at DATETIME-- );
--- INSERT INTO products (product_name, price, stock) VALUES-- ('Ноутбук', 1500.00, 10),-- ('Мышь', 25.00, 200),-- ('Монитор', 800.00, 15),-- ('Клавиатура', 75.00, 50),-- ('Телефон', 1200.00, 8);
--- INSERT INTO students (student_name, score) VALUES-- ('Анна', 95), ('Борис', 82), ('Виктор', 67), ('Галина', 45), ('Дмитрий', 88);
--- INSERT INTO employees (employee_name, salary, commission) VALUES-- ('Иван', 5000, 500), ('Мария', 6000, NULL), ('Пётр', 4500, 300);
--- INSERT INTO orders (order_id, status, total, order_date) VALUES-- ('ORD-001', 'vip', 800.00, CURDATE()),-- ('ORD-002', 'regular', 1500.00, CURDATE() - INTERVAL 10 DAY),-- ('ORD-003', 'vip', 300.00, CURDATE() - INTERVAL 3 DAY),-- ('ORD-004', 'regular', 700.00, CURDATE() - INTERVAL 20 DAY);
--- INSERT INTO tasks (task_name, priority, created_at) VALUES-- ('Задача A', 'high', NOW()),-- ('Задача B', 'low', NOW() - INTERVAL 1 DAY),-- ('Задача C', 'high', NOW() - INTERVAL 2 DAY),-- ('Задача D', 'medium', NOW());
+import flet as ft
+import random
+import datetime
+
+def main(page: ft.Page):
+    # Инициализация списка продуктов и поля имени (которого не было видно на скрине, но оно используется)
+    products = []
+    name_field = ft.TextField(label="Enter name: ") 
+
+    description_field = ft.TextField(label="Enter description: ")
+    datetime_field = ft.TextField(label="Enter datetime: ")
+    count_field = ft.TextField(label="Enter count: ")
+    price_field = ft.TextField(label="Enter price: ")
+    products_list = ft.ListView()
+
+    def delete(e):
+        id = e.control.data
+        for product in products:
+            if product["id"] == id:
+                products.remove(product)
+                break # Добавлен break, чтобы не продолжать цикл после удаления
+        show_products()
+
+    def show_products():
+        products_list.controls.clear()
+        for product in products:
+            products_list.controls.append(
+                ft.Row(controls=[
+                    ft.Text(product["name"]),
+                    ft.Text(product["description"]),
+                    ft.Button(
+                        content="Delete button", 
+                        icon=ft.Icons.DELETE, 
+                        data=product["id"], 
+                        on_click=delete
+                    )
+                ])
+            )
+        page.update()
+
+    def add_product(e):
+        product = {
+            "id": random.randint(1, 1000000),
+            "qr": random.randint(1, 1000000),
+            "name": name_field.value,
+            "description": description_field.value,
+            "datetime": datetime_field.value,
+            "count": count_field.value,
+            "price": price_field.value,
+        }
+        products.append(product)
+        show_products()
+        
+        # Очистка полей после добавления (полезная практика)
+        name_field.value = ""
+        description_field.value = ""
+        datetime_field.value = ""
+        count_field.value = ""
+        price_field.value = ""
+
+    add_btn = ft.Button("Add product", on_click=add_product)
+
+    page.add(ft.Column(controls=[
+        ft.Row(controls=[
+            name_field, 
+            description_field, 
+            datetime_field, 
+            count_field, 
+            price_field, 
+            add_btn
+        ]),
+        ft.Row(controls=[products_list])
+    ]))
+
+# Запуск приложения
+if __name__ == "__main__":
+    ft.app(target=main)
