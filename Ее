@@ -1,69 +1,84 @@
 #include <iostream>
-#include <string>
 
 using namespace std;
 
-int counter = 0;
-
 int main() {
-    int myInt = 10;
-    double myDouble = 3.14;
-    char myChar = 'A';
-    bool myBool = true;
-    string myString = "Текст";
-    cout << "Имя: myInt, значение: " << myInt << endl;
-    cout << "Имя: myDouble, значение: " << myDouble << endl;
-    cout << "Имя: myChar, значение: " << myChar << endl;
-    cout << "Имя: myBool, значение: " << myBool << endl;
-    cout << "Имя: myString, значение: " << myString << endl;
-
-    int age = 30;
-    double height = 1.85;
-    string name = "Иван";
-    cout << name << " " << age << " " << height << endl;
-
-    cout << "Глобальная counter: " << counter << endl;
-    int counter = 5;
-    cout << "Локальная counter: " << counter << endl;
-
-    const int MAX = 100;
-    const double PI = 3.14;
-    cout << "MAX: " << MAX << ", PI: " << PI << endl;
-
-    int age2 = 25;
-    cout << "Старое значение age2: " << age2 << endl;
-    age2 = age2 + 1;
-    cout << "Новое значение age2: " << age2 << endl;
-
-    bool flag = true;
-    cout << "flag: " << flag << endl;
-    flag = false;
-    cout << "flag: " << flag << endl;
-
-    int userNum;
+    double num1;
     cout << "Введите число: ";
-    cin >> userNum;
-    cout << "Вы ввели: " << userNum << endl;
-
-    string userName;
-    int userAge;
-    cout << "Введите имя (одно слово): ";
-    cin >> userName;
-    cout << "Введите возраст: ";
-    cin >> userAge;
-    cout << "Привет, " << userName << "! Тебе " << userAge << " лет." << endl;
-
-    double num1, num2;
-    cout << "Введите два числа: ";
-    cin >> num1 >> num2;
-    cout << "Сумма: " << num1 + num2 << endl;
-    cout << "Разность: " << num1 - num2 << endl;
-    cout << "Произведение: " << num1 * num2 << endl;
-    
-    if (num2 != 0) {
-        cout << "Частное: " << num1 / num2 << endl;
+    cin >> num1;
+    if (num1 > 0) {
+        cout << "Число положительное" << endl;
+    } else if (num1 < 0) {
+        cout << "Число отрицательное" << endl;
     } else {
-        cout << "Частное: Деление на ноль невозможно" << endl;
+        cout << "Число равно нулю" << endl;
+    }
+
+    int age;
+    cout << "Введите возраст: ";
+    cin >> age;
+    if (age >= 0 && age < 18) {
+        cout << "Категория: 0-18" << endl;
+    } else if (age >= 18 && age < 30) {
+        cout << "Категория: 18-30" << endl;
+    } else if (age >= 30 && age < 50) {
+        cout << "Категория: 30-50" << endl;
+    } else if (age >= 50) {
+        cout << "Категория: 50+" << endl;
+    } else {
+        cout << "Некорректный возраст" << endl;
+    }
+
+    int num2;
+    cout << "Введите целое число: ";
+    cin >> num2;
+    if (num2 % 2 == 0) {
+        cout << "Число чётное" << endl;
+    } else {
+        cout << "Число нечётное" << endl;
+    }
+
+    double a, b, c;
+    cout << "Введите три числа: ";
+    cin >> a >> b >> c;
+    if (a >= b && a >= c) {
+        cout << "Наибольшее: " << a << endl;
+    } else if (b >= a && b >= c) {
+        cout << "Наибольшее: " << b << endl;
+    } else {
+        cout << "Наибольшее: " << c << endl;
+    }
+
+    int grade;
+    cout << "Введите оценку (1-5): ";
+    cin >> grade;
+    switch (grade) {
+        case 5:
+            cout << "Отлично" << endl;
+            break;
+        case 4:
+            cout << "Хорошо" << endl;
+            break;
+        case 3:
+            cout << "Удовлетворительно" << endl;
+            break;
+        case 2:
+            cout << "Неудовлетворительно" << endl;
+            break;
+        case 1:
+            cout << "Плохо" << endl;
+            break;
+        default:
+            cout << "Некорректная оценка" << endl;
+    }
+
+    int year;
+    cout << "Введите год: ";
+    cin >> year;
+    if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) {
+        cout << "Год високосный" << endl;
+    } else {
+        cout << "Год не високосный" << endl;
     }
 
     return 0;
