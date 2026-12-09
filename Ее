@@ -1,34 +1,70 @@
 #include <iostream>
+#include <string>
 
 using namespace std;
 
-int a = 5;
-int b;
-double pi = 3.14;
-char letter = 'X';
-bool flag = true;
-// string name = "Ivan";
+int counter = 0;
 
 int main() {
+    int myInt = 10;
+    double myDouble = 3.14;
+    char myChar = 'A';
+    bool myBool = true;
+    string myString = "Текст";
+    cout << "Имя: myInt, значение: " << myInt << endl;
+    cout << "Имя: myDouble, значение: " << myDouble << endl;
+    cout << "Имя: myChar, значение: " << myChar << endl;
+    cout << "Имя: myBool, значение: " << myBool << endl;
+    cout << "Имя: myString, значение: " << myString << endl;
+
+    int age = 30;
+    double height = 1.85;
+    string name = "Иван";
+    cout << name << " " << age << " " << height << endl;
+
+    cout << "Глобальная counter: " << counter << endl;
+    int counter = 5;
+    cout << "Локальная counter: " << counter << endl;
+
+    const int MAX = 100;
+    const double PI = 3.14;
+    cout << "MAX: " << MAX << ", PI: " << PI << endl;
+
+    int age2 = 25;
+    cout << "Старое значение age2: " << age2 << endl;
+    age2 = age2 + 1;
+    cout << "Новое значение age2: " << age2 << endl;
+
+    bool flag = true;
+    cout << "flag: " << flag << endl;
+    flag = false;
+    cout << "flag: " << flag << endl;
+
+    int userNum;
+    cout << "Введите число: ";
+    cin >> userNum;
+    cout << "Вы ввели: " << userNum << endl;
+
+    string userName;
+    int userAge;
+    cout << "Введите имя (одно слово): ";
+    cin >> userName;
+    cout << "Введите возраст: ";
+    cin >> userAge;
+    cout << "Привет, " << userName << "! Тебе " << userAge << " лет." << endl;
+
+    double num1, num2;
+    cout << "Введите два числа: ";
+    cin >> num1 >> num2;
+    cout << "Сумма: " << num1 + num2 << endl;
+    cout << "Разность: " << num1 - num2 << endl;
+    cout << "Произведение: " << num1 * num2 << endl;
     
-    int age = 25;
-    double height = 1.82;
-    char grade = 'A';
-    bool isStudent = true;
-    string name = "Alex";
-
-    cout << "Name: " << name << endl;
-    cout << "Age: " << age << endl;
-    cout << "Height: " << height << endl;
-    cout << "Grade: " << grade << endl;
-    cout << "Is student: " << isStudent << endl;
-
-    age = age + 1;
+    if (num2 != 0) {
+        cout << "Частное: " << num1 / num2 << endl;
+    } else {
+        cout << "Частное: Деление на ноль невозможно" << endl;
+    }
 
     return 0;
 }
-
-main();
-
-const int MAX = 100;
-const double PI = 3.14;
