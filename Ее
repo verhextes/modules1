@@ -1,77 +1,34 @@
-import flet as ft
-import random
-import datetime
+#include <iostream>
 
-def main(page: ft.Page):
-    # Инициализация списка продуктов и поля имени (которого не было видно на скрине, но оно используется)
-    products = []
-    name_field = ft.TextField(label="Enter name: ") 
+using namespace std;
 
-    description_field = ft.TextField(label="Enter description: ")
-    datetime_field = ft.TextField(label="Enter datetime: ")
-    count_field = ft.TextField(label="Enter count: ")
-    price_field = ft.TextField(label="Enter price: ")
-    products_list = ft.ListView()
+int a = 5;
+int b;
+double pi = 3.14;
+char letter = 'X';
+bool flag = true;
+// string name = "Ivan";
 
-    def delete(e):
-        id = e.control.data
-        for product in products:
-            if product["id"] == id:
-                products.remove(product)
-                break # Добавлен break, чтобы не продолжать цикл после удаления
-        show_products()
+int main() {
+    
+    int age = 25;
+    double height = 1.82;
+    char grade = 'A';
+    bool isStudent = true;
+    string name = "Alex";
 
-    def show_products():
-        products_list.controls.clear()
-        for product in products:
-            products_list.controls.append(
-                ft.Row(controls=[
-                    ft.Text(product["name"]),
-                    ft.Text(product["description"]),
-                    ft.Button(
-                        content="Delete button", 
-                        icon=ft.Icons.DELETE, 
-                        data=product["id"], 
-                        on_click=delete
-                    )
-                ])
-            )
-        page.update()
+    cout << "Name: " << name << endl;
+    cout << "Age: " << age << endl;
+    cout << "Height: " << height << endl;
+    cout << "Grade: " << grade << endl;
+    cout << "Is student: " << isStudent << endl;
 
-    def add_product(e):
-        product = {
-            "id": random.randint(1, 1000000),
-            "qr": random.randint(1, 1000000),
-            "name": name_field.value,
-            "description": description_field.value,
-            "datetime": datetime_field.value,
-            "count": count_field.value,
-            "price": price_field.value,
-        }
-        products.append(product)
-        show_products()
-        
-        # Очистка полей после добавления (полезная практика)
-        name_field.value = ""
-        description_field.value = ""
-        datetime_field.value = ""
-        count_field.value = ""
-        price_field.value = ""
+    age = age + 1;
 
-    add_btn = ft.Button("Add product", on_click=add_product)
+    return 0;
+}
 
-    page.add(ft.Column(controls=[
-        ft.Row(controls=[
-            name_field, 
-            description_field, 
-            datetime_field, 
-            count_field, 
-            price_field, 
-            add_btn
-        ]),
-        ft.Row(controls=[products_list])
-    ]))
+main();
 
-# Запуск приложения
-if __name__ == "__main__":
-    ft.app(target=main)
+const int MAX = 100;
+const double PI = 3.14;
