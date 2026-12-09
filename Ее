@@ -3,83 +3,79 @@
 using namespace std;
 
 int main() {
-    double num1;
-    cout << "Введите число: ";
-    cin >> num1;
-    if (num1 > 0) {
-        cout << "Число положительное" << endl;
-    } else if (num1 < 0) {
-        cout << "Число отрицательное" << endl;
-    } else {
-        cout << "Число равно нулю" << endl;
-    }
-
+    // 16
     int age;
     cout << "Введите возраст: ";
     cin >> age;
-    if (age >= 0 && age < 18) {
-        cout << "Категория: 0-18" << endl;
-    } else if (age >= 18 && age < 30) {
-        cout << "Категория: 18-30" << endl;
-    } else if (age >= 30 && age < 50) {
-        cout << "Категория: 30-50" << endl;
-    } else if (age >= 50) {
-        cout << "Категория: 50+" << endl;
-    } else {
-        cout << "Некорректный возраст" << endl;
-    }
+    cout << (age == 18 ? "Вам ровно 18" : "Вам не 18") << endl;
 
-    int num2;
+    // 17
+    int num1;
     cout << "Введите целое число: ";
-    cin >> num2;
-    if (num2 % 2 == 0) {
-        cout << "Число чётное" << endl;
-    } else {
-        cout << "Число нечётное" << endl;
+    cin >> num1;
+    cout << (num1 % 2 == 0 ? "Чётное" : "Нечётное") << endl;
+
+    // 18
+    int a, b;
+    cout << "Введите два числа: ";
+    cin >> a >> b;
+    cout << "Наибольшее: " << (a > b ? a : b) << endl;
+
+    // 19
+    for (int i = 0; i <= 9; i++) {
+        cout << i << " ";
+    }
+    cout << endl;
+
+    // 20
+    for (int i = 10; i >= 1; i--) {
+        cout << i << " ";
+    }
+    cout << endl;
+
+    // 21
+    int sum = 0;
+    for (int i = 1; i <= 100; i++) {
+        sum += i;
+    }
+    cout << "Сумма от 1 до 100: " << sum << endl;
+
+    // 22
+    for (int i = 0, j = 10; i < 5; i++, j--) {
+        cout << "i = " << i << ", j = " << j << ", i + j = " << (i + j) << endl;
     }
 
-    double a, b, c;
-    cout << "Введите три числа: ";
-    cin >> a >> b >> c;
-    if (a >= b && a >= c) {
-        cout << "Наибольшее: " << a << endl;
-    } else if (b >= a && b >= c) {
-        cout << "Наибольшее: " << b << endl;
-    } else {
-        cout << "Наибольшее: " << c << endl;
+    // 23
+    for (int i = 1; i <= 10; i++) {
+        cout << "5 x " << i << " = " << (5 * i) << endl;
     }
 
-    int grade;
-    cout << "Введите оценку (1-5): ";
-    cin >> grade;
-    switch (grade) {
-        case 5:
-            cout << "Отлично" << endl;
-            break;
-        case 4:
-            cout << "Хорошо" << endl;
-            break;
-        case 3:
-            cout << "Удовлетворительно" << endl;
-            break;
-        case 2:
-            cout << "Неудовлетворительно" << endl;
-            break;
-        case 1:
-            cout << "Плохо" << endl;
-            break;
-        default:
-            cout << "Некорректная оценка" << endl;
+    // 24
+    int a24 = 5;
+    cout << "a24++: " << a24++ << endl;  // Ожидаемо: 5 (сначала выводится старое значение, потом увеличение)
+    cout << "a24: " << a24 << endl;      // Ожидаемо: 6 (переменная уже увеличена)
+    
+    int b24 = 5;
+    cout << "b24--: " << b24-- << endl;  // Ожидаемо: 5 (сначала выводится старое значение, потом уменьшение)
+    cout << "b24: " << b24 << endl;      // Ожидаемо: 4 (переменная уже уменьшена)
+
+    // 25
+    cout << "Сравнение i++ и ++i в цикле:" << endl;
+    for (int i = 0; i < 3; i++) {
+        cout << "i++ (постфикс): " << i++ << endl; // Выводит текущее, затем увеличивает (шаг цикла тоже +1)
+        cout << "Текущее i после i++: " << i << endl;
+    }
+    cout << "---" << endl;
+    for (int i = 0; i < 3; i++) {
+        cout << "++i (префикс): " << ++i << endl;  // Сначала увеличивает, затем выводит
+        cout << "Текущее i после ++i: " << i << endl;
     }
 
-    int year;
-    cout << "Введите год: ";
-    cin >> year;
-    if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) {
-        cout << "Год високосный" << endl;
-    } else {
-        cout << "Год не високосный" << endl;
-    }
+    // 26
+    int x = 10;
+    int y = x--; // y получает 10, x становится 9
+    int z = --x; // x становится 8, z получает 8
+    cout << "x = " << x << ", y = " << y << ", z = " << z << endl; // Ожидаемо: x = 8, y = 10, z = 8
 
     return 0;
 }
