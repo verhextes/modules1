@@ -3,79 +3,107 @@
 using namespace std;
 
 int main() {
-    // 16
-    int age;
-    cout << "Введите возраст: ";
-    cin >> age;
-    cout << (age == 18 ? "Вам ровно 18" : "Вам не 18") << endl;
-
-    // 17
-    int num1;
-    cout << "Введите целое число: ";
-    cin >> num1;
-    cout << (num1 % 2 == 0 ? "Чётное" : "Нечётное") << endl;
-
-    // 18
-    int a, b;
-    cout << "Введите два числа: ";
-    cin >> a >> b;
-    cout << "Наибольшее: " << (a > b ? a : b) << endl;
-
-    // 19
-    for (int i = 0; i <= 9; i++) {
-        cout << i << " ";
+    // 8
+    int num8;
+    cout << "ЗАДАНИЕ 8. Введите целое положительное число: ";
+    cin >> num8;
+    int sumDigits = 0;
+    int temp8 = num8;
+    while (temp8 > 0) {
+        sumDigits += temp8 % 10;
+        temp8 /= 10;
     }
-    cout << endl;
+    cout << "Сумма цифр числа " << num8 << " = " << sumDigits << endl;
 
-    // 20
-    for (int i = 10; i >= 1; i--) {
-        cout << i << " ";
+    // 9
+    int num9;
+    cout << "\nЗАДАНИЕ 9. Введите целое число: ";
+    cin >> num9;
+    int reversed = 0;
+    int temp9 = num9;
+    while (temp9 != 0) {
+        reversed = reversed * 10 + temp9 % 10;
+        temp9 /= 10;
     }
-    cout << endl;
+    cout << "Реверс числа: " << reversed << endl;
 
-    // 21
-    int sum = 0;
-    for (int i = 1; i <= 100; i++) {
-        sum += i;
+    // 10
+    int num10;
+    cout << "\nЗАДАНИЕ 10. Введите число: ";
+    cin >> num10;
+    bool isPrime = true;
+    if (num10 <= 1) {
+        isPrime = false;
+    } else {
+        for (int i = 2; i * i <= num10; i++) {
+            if (num10 % i == 0) {
+                isPrime = false;
+                break;
+            }
+        }
     }
-    cout << "Сумма от 1 до 100: " << sum << endl;
-
-    // 22
-    for (int i = 0, j = 10; i < 5; i++, j--) {
-        cout << "i = " << i << ", j = " << j << ", i + j = " << (i + j) << endl;
-    }
-
-    // 23
-    for (int i = 1; i <= 10; i++) {
-        cout << "5 x " << i << " = " << (5 * i) << endl;
+    if (isPrime) {
+        cout << num10 << " — простое число" << endl;
+    } else {
+        cout << num10 << " — не является простым числом" << endl;
     }
 
-    // 24
-    int a24 = 5;
-    cout << "a24++: " << a24++ << endl;  // Ожидаемо: 5 (сначала выводится старое значение, потом увеличение)
-    cout << "a24: " << a24 << endl;      // Ожидаемо: 6 (переменная уже увеличена)
-    
-    int b24 = 5;
-    cout << "b24--: " << b24-- << endl;  // Ожидаемо: 5 (сначала выводится старое значение, потом уменьшение)
-    cout << "b24: " << b24 << endl;      // Ожидаемо: 4 (переменная уже уменьшена)
-
-    // 25
-    cout << "Сравнение i++ и ++i в цикле:" << endl;
-    for (int i = 0; i < 3; i++) {
-        cout << "i++ (постфикс): " << i++ << endl; // Выводит текущее, затем увеличивает (шаг цикла тоже +1)
-        cout << "Текущее i после i++: " << i << endl;
+    // 11
+    int n;
+    cout << "\nЗАДАНИЕ 11. Введите количество чисел Фибоначчи (N): ";
+    cin >> n;
+    if (n <= 0) {
+        cout << "Некорректное N" << endl;
+    } else {
+        int f1 = 0, f2 = 1;
+        cout << "Числа Фибоначчи: ";
+        for (int i = 0; i < n; i++) {
+            if (i == 0) {
+                cout << f1 << " ";
+            } else if (i == 1) {
+                cout << f2 << " ";
+            } else {
+                int next = f1 + f2;
+                cout << next << " ";
+                f1 = f2;
+                f2 = next;
+            }
+        }
+        cout << endl;
     }
-    cout << "---" << endl;
-    for (int i = 0; i < 3; i++) {
-        cout << "++i (префикс): " << ++i << endl;  // Сначала увеличивает, затем выводит
-        cout << "Текущее i после ++i: " << i << endl;
+
+    // 12
+    cout << "\nЗАДАНИЕ 12. Введите числа (0 для завершения): ";
+    int sum12 = 0;
+    int count12 = 0;
+    int val;
+    while (cin >> val && val != 0) {
+        sum12 += val;
+        count12++;
+    }
+    if (count12 > 0) {
+        cout << "Среднее арифметическое: " << (double)sum12 / count12 << endl;
+    } else {
+        cout << "Числа не введены" << endl;
     }
 
-    // 26
-    int x = 10;
-    int y = x--; // y получает 10, x становится 9
-    int z = --x; // x становится 8, z получает 8
-    cout << "x = " << x << ", y = " << y << ", z = " << z << endl; // Ожидаемо: x = 8, y = 10, z = 8
+    // 13
+    cout << "\nЗАДАНИЕ 13. Угадайте число от 1 до 100: ";
+    int secret = 42;
+    int guess;
+    int attempts = 0;
+    while (true) {
+        cin >> guess;
+        attempts++;
+        if (guess == secret) {
+            cout << "Поздравляю! Вы угадали с " << attempts << " попытки." << endl;
+            break;
+        } else if (guess > secret) {
+            cout << "Меньше" << endl;
+        } else {
+            cout << "Больше" << endl;
+        }
+    }
 
     return 0;
 }
