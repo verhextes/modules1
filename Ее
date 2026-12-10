@@ -1,55 +1,91 @@
 #include <iostream>
-#include <string>
 
 using namespace std;
 
 int main() {
-    // Task 14
-    int i = 10;
-    double d = 3.14;
-    char c = 'A';
-    bool b = true;
-    string s = "Hello";
-
-    cout << "--- Initial values ---" << endl;
-    cout << "int: " << i << endl;
-    cout << "double: " << d << endl;
-    cout << "char: " << c << endl;
-    cout << "bool: " << b << endl;
-    cout << "string: " << s << endl;
-
-    i = 42;
-    d = 2.718;
-    c = 'Z';
-    b = false;
-    s = "World";
-
-    cout << "\n--- Changed values ---" << endl;
-    cout << "int: " << i << endl;
-    cout << "double: " << d << endl;
-    cout << "char: " << c << endl;
-    cout << "bool: " << b << endl;
-    cout << "string: " << s << endl;
-
-    // Task 15
-    int year;
-    cout << "\nEnter a year: ";
-    cin >> year;
-    if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) {
-        cout << year << " is a leap year" << endl;
+    // Task 17
+    int num17;
+    cout << "Enter an integer: ";
+    cin >> num17;
+    int count = 0;
+    int temp17 = num17;
+    if (temp17 < 0) {
+        temp17 = -temp17;
+    }
+    if (temp17 == 0) {
+        count = 1;
     } else {
-        cout << year << " is not a leap year" << endl;
+        while (temp17 > 0) {
+            temp17 /= 10;
+            count++;
+        }
     }
+    cout << "Number of digits: " << count << endl;
 
-    // Task 16
-    int n;
-    cout << "\nEnter N: ";
-    cin >> n;
-    while (n >= 1) {
-        cout << n << " ";
-        n--;
+    // Task 18
+    int A, N;
+    cout << "\nEnter base A: ";
+    cin >> A;
+    cout << "Enter power N: ";
+    cin >> N;
+    long long result = 1;
+    if (N > 0) {
+        for (int i = 0; i < N; i++) {
+            result *= A;
+        }
     }
-    cout << "\nLet's go!" << endl;
+    cout << A << " ^ " << N << " = " << result << endl;
+
+    // Task 19
+    int choice;
+    do {
+        cout << "\n--- MENU ---" << endl;
+        cout << "1 - Greeting" << endl;
+        cout << "2 - Square of a number" << endl;
+        cout << "3 - Cube of a number" << endl;
+        cout << "0 - Exit" << endl;
+        cout << "Your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                cout << "Hello, user!" << endl;
+                break;
+            case 2: {
+                int x;
+                cout << "Enter a number: ";
+                cin >> x;
+                cout << "Square: " << x * x << endl;
+                break;
+            }
+            case 3: {
+                int x;
+                cout << "Enter a number: ";
+                cin >> x;
+                cout << "Cube: " << x * x * x << endl;
+                break;
+            }
+            case 0:
+                cout << "Exiting..." << endl;
+                break;
+            default:
+                cout << "Invalid choice!" << endl;
+        }
+    } while (choice != 0);
+
+    // Task 20
+    cout << "\n--- FizzBuzz ---" << endl;
+    for (int i = 1; i <= 100; i++) {
+        if (i % 3 == 0 && i % 5 == 0) {
+            cout << "FizzBuzz" << endl;
+        } else if (i % 3 == 0) {
+            cout << "Fizz" << endl;
+        } else if (i % 5 == 0) {
+            cout << "Buzz" << endl;
+        } else {
+            cout << i << endl;
+        }
+    }
 
     return 0;
 }
