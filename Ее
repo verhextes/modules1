@@ -4,7 +4,6 @@ import random
 def main(page: ft.Page):
 
     products = []
-    # id, qr, count, name, description, datetime
 
     name_field = ft.TextField(label="Enter name: ")
     description_field = ft.TextField(label="Enter description: ")
@@ -20,7 +19,7 @@ def main(page: ft.Page):
             if product["id"] == id:
                 products.remove(product)
         show_products()
-
+    
     def show_products():
         products_list.controls.clear()
         for product in products:
@@ -28,12 +27,14 @@ def main(page: ft.Page):
                 ft.Row(controls=[
                     ft.Text(product["name"]),
                     ft.Text(product["description"]),
-                    ft.Button(content="Delete button", icon=ft.icons.DELETE, data=product["id"], on_click=delete)
+                    ft.Button(icon=ft.Icons.DELETE, data=product["id"], on_click=delete)
                 ])
             )
         page.update()
-
+    
     def add_product():
+        
+        
         product = {
             "id": random.randint(1, 1000000),
             "qr": random.randint(1, 1000000),
