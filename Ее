@@ -1,91 +1,57 @@
-#include <iostream>
+import flet as ft
+import random
 
-using namespace std;
+def main(page: ft.Page):
 
-int main() {
-    // Task 17
-    int num17;
-    cout << "Enter an integer: ";
-    cin >> num17;
-    int count = 0;
-    int temp17 = num17;
-    if (temp17 < 0) {
-        temp17 = -temp17;
-    }
-    if (temp17 == 0) {
-        count = 1;
-    } else {
-        while (temp17 > 0) {
-            temp17 /= 10;
-            count++;
+    products = []
+    # id, qr, count, name, description, datetime
+
+    name_field = ft.TextField(label="Enter name: ")
+    description_field = ft.TextField(label="Enter description: ")
+    datetime_field = ft.TextField(label="Enter datetime: ")
+    count_field = ft.TextField(label="Enter count: ")
+    price_field = ft.TextField(label="Enter price: ")
+    products_list = ft.ListView()
+
+    def delete(e):
+        id = e.control.data;
+
+        for product in products:
+            if product["id"] == id:
+                products.remove(product)
+        show_products()
+
+    def show_products():
+        products_list.controls.clear()
+        for product in products:
+            products_list.controls.append(
+                ft.Row(controls=[
+                    ft.Text(product["name"]),
+                    ft.Text(product["description"]),
+                    ft.Button(content="Delete button", icon=ft.icons.DELETE, data=product["id"], on_click=delete)
+                ])
+            )
+        page.update()
+
+    def add_product():
+        product = {
+            "id": random.randint(1, 1000000),
+            "qr": random.randint(1, 1000000),
+            "name": name_field.value,
+            "description": description_field.value,
+            "datetime": datetime_field.value,
+            "count": count_field.value,
+            "price": price_field.value,
         }
-    }
-    cout << "Number of digits: " << count << endl;
 
-    // Task 18
-    int A, N;
-    cout << "\nEnter base A: ";
-    cin >> A;
-    cout << "Enter power N: ";
-    cin >> N;
-    long long result = 1;
-    if (N > 0) {
-        for (int i = 0; i < N; i++) {
-            result *= A;
-        }
-    }
-    cout << A << " ^ " << N << " = " << result << endl;
+        products.append(product)
+        show_products()
 
-    // Task 19
-    int choice;
-    do {
-        cout << "\n--- MENU ---" << endl;
-        cout << "1 - Greeting" << endl;
-        cout << "2 - Square of a number" << endl;
-        cout << "3 - Cube of a number" << endl;
-        cout << "0 - Exit" << endl;
-        cout << "Your choice: ";
-        cin >> choice;
+    add_btn = ft.Button("Add product", on_click=add_product)
 
-        switch (choice) {
-            case 1:
-                cout << "Hello, user!" << endl;
-                break;
-            case 2: {
-                int x;
-                cout << "Enter a number: ";
-                cin >> x;
-                cout << "Square: " << x * x << endl;
-                break;
-            }
-            case 3: {
-                int x;
-                cout << "Enter a number: ";
-                cin >> x;
-                cout << "Cube: " << x * x * x << endl;
-                break;
-            }
-            case 0:
-                cout << "Exiting..." << endl;
-                break;
-            default:
-                cout << "Invalid choice!" << endl;
-        }
-    } while (choice != 0);
+    page.add(ft.Column(controls=[
+        ft.Row(controls=[name_field, description_field, datetime_field, count_field, price_field, add_btn]),
+        ft.Row(controls=[products_list])
+    ]))
 
-    // Task 20
-    cout << "\n--- FizzBuzz ---" << endl;
-    for (int i = 1; i <= 100; i++) {
-        if (i % 3 == 0 && i % 5 == 0) {
-            cout << "FizzBuzz" << endl;
-        } else if (i % 3 == 0) {
-            cout << "Fizz" << endl;
-        } else if (i % 5 == 0) {
-            cout << "Buzz" << endl;
-        } else {
-            cout << i << endl;
-        }
-    }
-
-    return 0;
-}
+ft.run(main)
