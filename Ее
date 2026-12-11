@@ -12,12 +12,20 @@ def main(page: ft.Page):
     price_field = ft.TextField(label="Enter price: ")
     products_list = ft.ListView()
 
-    def delete(e):
-        id = e.control.data;
+    # Функция для показа сообщений об ошибках или успехе
+    def show_message(message, is_error=True):
+        page.snack_bar = ft.SnackBar(
+            content=ft.Text(message, color=ft.Colors.WHITE),
+            bgcolor=ft.Colors.RED if is_error else ft.Colors.GREEN
+        )
+        page.snack_bar.open = True
+        page.update()
 
-        for product in products:
-            if product["id"] == id:
-                products.remove(product)
+    def delete(e):
+        id = e.control.data
+        # Более эффективное удаление через создание нового списка
+        global products
+        products = [p for p in products if p["id"] != id]
         show_products()
     
     def show_products():
@@ -27,31 +35,84 @@ def main(page: ft.Page):
                 ft.Row(controls=[
                     ft.Text(product["name"]),
                     ft.Text(product["description"]),
+                    ft.Text(f"Count: {product['count']}"), # Добавил для наглядности
+                    ft.Text(f"Price: {product['price']}"), # Добавил для наглядности
                     ft.Button(icon=ft.Icons.DELETE, data=product["id"], on_click=delete)
                 ])
             )
         page.update()
     
-    def add_product():
-        
-        
+    def add_product(e):
+        # Получаем значения из полей
+        name = name_field.value.strip() if name_field.value else ""
+        description = description_field.value.strip() if description_field.value else ""
+        datetime_val = datetime_field.value.strip() if datetime_field.value else ""
+        count_str = count_field.value.strip() if count_field.value else ""
+        price_str = price_field.value.strip() if price_field.value else ""
+
+        # 1. Проверка на пустые поля
+        if not name or not description or not datetime_val or not count_str or not price_str:
+            show_message("Ошибка: Все поля должны быть заполнены!")
+            return
+
+        # 2. Проверка длины описания (не длиннее 300 символов)
+        if len(description) > 300:
+            show_message("Ошибка: Описание не должно превышать 300 символов!")
+            return
+
+        # 3. Проверка уникальности названия
+        for p in products:
+            if p["name"].lower() == name.lower():
+                show_message("Ошибка: Товар с таким названием уже существует!")
+                return
+
+        # 4. Проверка количества (0-1000)
+        try:
+            count = int(count_str)
+            if not (0 <= count <= 1000):
+                show_message("Ошибка: Количество должно быть от 0 до 1000!")
+                return
+        except ValueError:
+            show_message("Ошибка: Количество должно быть целым числом!")
+            return
+
+        # 5. Проверка стоимости (0-1000)
+        try:
+            price = float(price_str)
+            if not (0 <= price <= 1000):
+                show_message("Ошибка: Стоимость должна быть от 0 до 1000!")
+                return
+        except ValueError:
+            show_message("Ошибка: Стоимость должна быть числом!")
+            return
+
+        # Если все проверки пройдены, создаем товар
         product = {
             "id": random.randint(1, 1000000),
             "qr": random.randint(1, 1000000),
-            "name": name_field.value,
-            "description": description_field.value,
-            "datetime": datetime_field.value,
-            "count": count_field.value,
-            "price": price_field.value,
+            "name": name,
+            "description": description,
+            "datetime": datetime_val,
+            "count": count, # Сохраняем как число
+            "price": price, # Сохраняем как число
         }
 
         products.append(product)
+        
+        # Очистка полей после добавления (опционально)
+        name_field.value = ""
+        description_field.value = ""
+        datetime_field.value = ""
+        count_field.value = ""
+        price_field.value = ""
+        
         show_products()
+        show_message("Товар успешно добавлен!", is_error=False)
 
     add_btn = ft.Button("Add product", on_click=add_product)
 
     page.add(ft.Column(controls=[
-        ft.Row(controls=[name_field, description_field, datetime_field, count_field, price_field, add_btn]),
+        ft.Row(controls=[name_field, description_field, datetime_field, count_field, price_field, add_btn], wrap=True),
         ft.Row(controls=[products_list])
     ]))
 
