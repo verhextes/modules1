@@ -1,119 +1,144 @@
-import flet as ft
-import random
+============================================================
+РАЗДЕЛ 1. ПЕРЕМЕННЫЕ
+============================================================
 
-def main(page: ft.Page):
+--- Задание 1.1. Анкета --------------------------------
 
-    products = []
+Объявите переменные всех базовых типов (int, double, char,
+bool, string) и выведите их значения в формате:
 
-    name_field = ft.TextField(label="Enter name: ")
-    description_field = ft.TextField(label="Enter description: ")
-    datetime_field = ft.TextField(label="Enter datetime: ")
-    count_field = ft.TextField(label="Enter count: ")
-    price_field = ft.TextField(label="Enter price: ")
-    products_list = ft.ListView()
+Имя: ...
+Возраст: ...
+Рост: ...
+Любимая буква: ...
+Студент: ...
 
-    # Функция для показа сообщений об ошибках или успехе
-    def show_message(message, is_error=True):
-        page.snack_bar = ft.SnackBar(
-            content=ft.Text(message, color=ft.Colors.WHITE),
-            bgcolor=ft.Colors.RED if is_error else ft.Colors.GREEN
-        )
-        page.snack_bar.open = True
-        page.update()
+--- Задание 1.2. Три способа инициализации ---------------
 
-    def delete(e):
-        id = e.control.data
-        # Более эффективное удаление через создание нового списка
-        global products
-        products = [p for p in products if p["id"] != id]
-        show_products()
-    
-    def show_products():
-        products_list.controls.clear()
-        for product in products:
-            products_list.controls.append(
-                ft.Row(controls=[
-                    ft.Text(product["name"]),
-                    ft.Text(product["description"]),
-                    ft.Text(f"Count: {product['count']}"), # Добавил для наглядности
-                    ft.Text(f"Price: {product['price']}"), # Добавил для наглядности
-                    ft.Button(icon=ft.Icons.DELETE, data=product["id"], on_click=delete)
-                ])
-            )
-        page.update()
-    
-    def add_product(e):
-        # Получаем значения из полей
-        name = name_field.value.strip() if name_field.value else ""
-        description = description_field.value.strip() if description_field.value else ""
-        datetime_val = datetime_field.value.strip() if datetime_field.value else ""
-        count_str = count_field.value.strip() if count_field.value else ""
-        price_str = price_field.value.strip() if price_field.value else ""
+Создайте три переменные типа int со значением 42,
+используя:
 
-        # 1. Проверка на пустые поля
-        if not name or not description or not datetime_val or not count_str or not price_str:
-            show_message("Ошибка: Все поля должны быть заполнены!")
-            return
+int a = 42;
+int b(42);
+int c{42};
 
-        # 2. Проверка длины описания (не длиннее 300 символов)
-        if len(description) > 300:
-            show_message("Ошибка: Описание не должно превышать 300 символов!")
-            return
+Выведите все три на экран.
 
-        # 3. Проверка уникальности названия
-        for p in products:
-            if p["name"].lower() == name.lower():
-                show_message("Ошибка: Товар с таким названием уже существует!")
-                return
+--- Задание 1.3. Константы ------------------------------
 
-        # 4. Проверка количества (0-1000)
-        try:
-            count = int(count_str)
-            if not (0 <= count <= 1000):
-                show_message("Ошибка: Количество должно быть от 0 до 1000!")
-                return
-        except ValueError:
-            show_message("Ошибка: Количество должно быть целым числом!")
-            return
+Объявите константы MAX = 100 и PI = 3.14159.
+Вычислите и выведите площадь круга радиусом 5,
+используя PI.
 
-        # 5. Проверка стоимости (0-1000)
-        try:
-            price = float(price_str)
-            if not (0 <= price <= 1000):
-                show_message("Ошибка: Стоимость должна быть от 0 до 1000!")
-                return
-        except ValueError:
-            show_message("Ошибка: Стоимость должна быть числом!")
-            return
+--- Задание 1.4. Область видимости ----------------------
 
-        # Если все проверки пройдены, создаем товар
-        product = {
-            "id": random.randint(1, 1000000),
-            "qr": random.randint(1, 1000000),
-            "name": name,
-            "description": description,
-            "datetime": datetime_val,
-            "count": count, # Сохраняем как число
-            "price": price, # Сохраняем как число
-        }
+Напишите программу с глобальной переменной x = 10.
+В main() создайте локальную x = 20, а внутри блока { }
+еще одну x = 30. Выведите все три значения
+в соответствующих областях.
 
-        products.append(product)
-        
-        # Очистка полей после добавления (опционально)
-        name_field.value = ""
-        description_field.value = ""
-        datetime_field.value = ""
-        count_field.value = ""
-        price_field.value = ""
-        
-        show_products()
-        show_message("Товар успешно добавлен!", is_error=False)
+--- Задание 1.5. Ввод с клавиатуры ----------------------
 
-    add_btn = ft.Button("Add product", on_click=add_product)
+Запросите у пользователя два числа и выведите их сумму,
+разность, произведение и частное.
 
-    page.add(ft.Column(controls=[
-        ft.Row(controls=[name_field, description_field, datetime_field, count_field, price_field, add_btn], wrap=True),
-        ft.Row(controls=[products_list])
-    ]))
+============================================================
+РАЗДЕЛ 2. УСЛОВИЯ
+============================================================
 
-ft.run(main)
+--- Задание 2.1. Четное или нечетное --------------------
+
+Введите число. С помощью if/else определите, четное оно
+или нечетное (используйте оператор %).
+
+--- Задание 2.2. Максимум из трех -----------------------
+
+Введите три числа. Найдите максимальное, используя
+вложенные if/else.
+
+--- Задание 2.3. Тернарный оператор ---------------------
+
+С помощью тернарного оператора ? : выведите:
+
+Совершеннолетний или Несовершеннолетний по возрасту
+(порог 18)
+Максимум из двух чисел
+
+--- Задание 2.4. Время суток ----------------------------
+
+Введите час (0-23). С помощью if/else if выведите:
+Ночь, Утро, День или Вечер. При некорректном значении
+выведите сообщение об ошибке.
+
+--- Задание 2.5. Калькулятор на switch ------------------
+
+Реализуйте калькулятор: пользователь вводит a op b
+(например 5 + 3). Используйте switch (op).
+Обработайте деление на ноль.
+
+--- Задание 2.6. Меню выбора ----------------------------
+
+С помощью switch/case сделайте меню:
+
+1 - Привет
+2 - Пока
+3 - Выход
+
+Не забудьте про break и default.
+
+============================================================
+РАЗДЕЛ 3. ЦИКЛЫ
+============================================================
+
+--- Задание 3.1. Числа от 1 до 10 -----------------------
+
+С помощью цикла for выведите числа от 1 до 10
+в одну строку.
+
+--- Задание 3.2. Сумма от 1 до N ------------------------
+
+Введите N. С помощью цикла for найдите сумму чисел
+от 1 до N.
+
+--- Задание 3.3. Таблица умножения ----------------------
+
+С помощью вложенных циклов for выведите таблицу
+умножения от 1 до 9.
+
+--- Задание 3.4. Обратный отсчет ------------------------
+
+С помощью цикла while выведите числа от 10 до 1,
+затем слово Пуск.
+
+--- Задание 3.5. Пароль ---------------------------------
+
+С помощью while (true) запрашивайте пароль, пока
+пользователь не введет 1234. Используйте break для выхода.
+
+--- Задание 3.6. Меню с повторением ---------------------
+
+С помощью do-while реализуйте меню, которое повторяется,
+пока пользователь не выберет 0 (Выход).
+
+--- Задание 3.7. Range-based for ------------------------
+
+Создайте массив {10, 20, 30, 40, 50}. Выведите его
+элементы через range-based for. Затем удвойте каждый
+элемент (по ссылке) и выведите снова.
+
+--- Задание 3.8. break и continue -----------------------
+
+В цикле от 1 до 10 пропустите число 5 (continue)
+и остановитесь на 8 (break). Выведите результат.
+
+--- Задание 3.9. Простое число --------------------------
+
+Введите число. Проверьте, простое ли оно, используя
+цикл for с условием i * i <= n.
+
+--- Задание 3.10. Бесконечный цикл с выходом ------------
+
+В бесконечном цикле while (true) считывайте числа
+и выводите их квадрат. Выход при вводе отрицательного
+числа.
+
