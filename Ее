@@ -1,13 +1,50 @@
---- Задание 4.1. Угадай число ---------------------------
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
 
-Реализуйте игру: программа загадывает число от 1 до 100,
-пользователь угадывает. После каждой попытки выводите
-Меньше или Больше. В конце выведите количество попыток.
+int main() {
+    setlocale(LC_ALL, "Russian");
 
---- Задание 4.2. FizzBuzz -------------------------------
+    // ---------- Задание 4.1. Угадай число ----------
+    {
+        srand(static_cast<unsigned>(time(nullptr))); // инициализация генератора
+        int secret = rand() % 100 + 1;                // число от 1 до 100
+        int guess = 0;
+        int attempts = 0;
 
-Выведите числа от 1 до 100. Если число делится на 15,
-выведите FizzBuzz; на 3, Fizz; на 5, Buzz;
-иначе само число.
+        cout << "Угадайте число от 1 до 100!" << endl;
+
+        while (true) {
+            cout << "Ваша попытка: ";
+            cin >> guess;
+            ++attempts;
+
+            if (guess < secret) {
+                cout << "Меньше" << endl;
+            } else if (guess > secret) {
+                cout << "Больше" << endl;
+            } else {
+                cout << "Угадали! Число: " << secret << endl;
+                cout << "Количество попыток: " << attempts << endl;
+                break;
+            }
+        }
+    }
+
+    // ---------- Задание 4.2. FizzBuzz ----------
+    {
+        for (int i = 1; i <= 100; ++i) {
+            if (i % 15 == 0)
+                cout << "FizzBuzz" << endl;
+            else if (i % 3 == 0)
+                cout << "Fizz" << endl;
+            else if (i % 5 == 0)
+                cout << "Buzz" << endl;
+            else
+                cout << i << endl;
+        }
+    }
+
     return 0;
 }
