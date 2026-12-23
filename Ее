@@ -1,50 +1,225 @@
-#include <iostream>
-#include <cstdlib>
-#include <ctime>
-using namespace std;
+--1
+SELECT * FROM students;
 
-int main() {
-    setlocale(LC_ALL, "Russian");
+--2
+SELECT first_name, last_name, city FROM students;
 
-    // ---------- Задание 4.1. Угадай число ----------
-    {
-        srand(static_cast<unsigned>(time(nullptr))); // инициализация генератора
-        int secret = rand() % 100 + 1;                // число от 1 до 100
-        int guess = 0;
-        int attempts = 0;
+--3
+SELECT * FROM students WHERE city = 'Казань';
 
-        cout << "Угадайте число от 1 до 100!" << endl;
+--4
+SELECT first_name, last_name, age FROM students WHERE age > 21;
 
-        while (true) {
-            cout << "Ваша попытка: ";
-            cin >> guess;
-            ++attempts;
+--5
+SELECT first_name, last_name, age FROM students WHERE age BETWEEN 20 AND 25;
 
-            if (guess < secret) {
-                cout << "Меньше" << endl;
-            } else if (guess > secret) {
-                cout << "Больше" << endl;
-            } else {
-                cout << "Угадали! Число: " << secret << endl;
-                cout << "Количество попыток: " << attempts << endl;
-                break;
-            }
-        }
-    }
+--6
+SELECT first_name, last_name, city FROM students WHERE city IN ('Казань', 'Москва');
 
-    // ---------- Задание 4.2. FizzBuzz ----------
-    {
-        for (int i = 1; i <= 100; ++i) {
-            if (i % 15 == 0)
-                cout << "FizzBuzz" << endl;
-            else if (i % 3 == 0)
-                cout << "Fizz" << endl;
-            else if (i % 5 == 0)
-                cout << "Buzz" << endl;
-            else
-                cout << i << endl;
-        }
-    }
+--7
+SELECT * FROM students WHERE first_name LIKE 'А%';
 
-    return 0;
-}
+--8
+SELECT DISTINCT city FROM students ORDER BY city;
+
+--9
+SELECT first_name, last_name, age FROM students ORDER BY age ASC;
+
+--10
+SELECT first_name, last_name, age FROM students ORDER BY age ASC LIMIT 3;
+
+--11
+SELECT first_name, last_name FROM students WHERE last_name LIKE '%ов';
+
+--12
+SELECT CONCAT(first_name, ' ', last_name) AS full_name FROM students;
+
+--13
+SELECT first_name, age, age + 5 AS age_in_5_years FROM students;
+
+--14
+SELECT course_name, price FROM courses WHERE price >= 15000 ORDER BY price DESC;
+
+--15
+SELECT * FROM payments WHERE payment_status = 'pending';
+
+--16
+SELECT * FROM payments WHERE payment_date >= '2026-02-01' AND payment_date < '2026-03-01';
+
+--17
+SELECT course_name, price, ROUND(price * 0.9, 2) AS discounted_price FROM courses;
+
+--18
+SELECT first_name, email FROM students WHERE email LIKE '%mail%';
+
+--19
+SELECT DATE_FORMAT(payment_date, '%d.%m.%Y') AS payment_date FROM payments;
+
+--20
+SELECT COUNT(*) AS students_count FROM students;
+
+--21
+SELECT ROUND(AVG(age), 1) AS average_age FROM students;
+
+--22
+SELECT MIN(price) AS min_price, MAX(price) AS max_price FROM courses;
+
+--23
+SELECT category, COUNT(*) AS courses_count FROM courses GROUP BY category ORDER BY category;
+
+--24
+SELECT city, COUNT(*) AS students_count FROM students GROUP BY city ORDER BY students_count DESC, city;
+
+--25
+SELECT status, COUNT(*) AS enrollments_count FROM enrollments GROUP BY status ORDER BY status;
+
+--26
+SELECT ROUND(AVG(grade), 1) AS average_grade FROM enrollments WHERE status = 'completed';
+
+--27
+SELECT SUM(amount) AS paid_total FROM payments WHERE payment_status = 'paid';
+
+--28
+SELECT category, COUNT(*) AS courses_count FROM courses GROUP BY category HAVING COUNT(*) > 1;
+
+--29
+SELECT payment_method, COUNT(*) AS payments_count, SUM(amount) AS total_amount FROM payments GROUP BY payment_method ORDER BY payment_method;
+
+--30
+SELECT student_id, COUNT(*) AS enrollments_count FROM enrollments GROUP BY student_id HAVING COUNT(*) > 1;
+
+--31
+SELECT c.course_name, CONCAT(t.first_name, ' ', t.last_name) AS teacher
+FROM courses c
+JOIN teachers t ON c.teacher_id = t.teacher_id;
+
+--32
+SELECT s.first_name, s.last_name, c.course_name, e.status, e.grade
+FROM enrollments e
+JOIN students s ON e.student_id = s.student_id
+JOIN courses c ON e.course_id = c.course_id;
+
+--33
+SELECT s.first_name, s.last_name, c.course_name
+FROM enrollments e
+JOIN students s ON e.student_id = s.student_id
+JOIN courses c ON e.course_id = c.course_id
+WHERE e.status = 'completed';
+
+--34
+SELECT c.course_name, COUNT(e.enrollment_id) AS students_count
+FROM courses c
+LEFT JOIN enrollments e ON c.course_id = e.course_id
+GROUP BY c.course_id, c.course_name;
+
+--35
+SELECT s.first_name, s.last_name, SUM(p.amount) AS total_paid
+FROM students s
+JOIN payments p ON s.student_id = p.student_id
+WHERE p.payment_status = 'paid'
+GROUP BY s.student_id, s.first_name, s.last_name;
+
+--36
+SELECT s.first_name, s.last_name, c.course_name, e.enrollment_date
+FROM enrollments e
+JOIN students s ON e.student_id = s.student_id
+JOIN courses c ON e.course_id = c.course_id
+ORDER BY e.enrollment_date;
+
+--37
+SELECT t.first_name, t.last_name, COUNT(c.course_id) AS courses_count
+FROM teachers t
+LEFT JOIN courses c ON t.teacher_id = c.teacher_id
+GROUP BY t.teacher_id, t.first_name, t.last_name;
+
+--38
+SELECT c.course_name, t.first_name, t.last_name
+FROM courses c
+JOIN teachers t ON c.teacher_id = t.teacher_id
+WHERE t.specialty = 'Базы данных';
+
+--39
+SELECT s.first_name, s.last_name, c.course_name
+FROM students s
+JOIN enrollments e ON s.student_id = e.student_id
+JOIN courses c ON e.course_id = c.course_id
+WHERE s.city = 'Казань';
+
+--40
+SELECT s.first_name, s.last_name
+FROM students s
+LEFT JOIN enrollments e ON s.student_id = e.student_id
+WHERE e.enrollment_id IS NULL;
+
+--41
+SELECT c.course_name, COUNT(e.enrollment_id) AS enrollments_count
+FROM courses c
+JOIN enrollments e ON c.course_id = e.course_id
+GROUP BY c.course_id, c.course_name
+HAVING COUNT(e.enrollment_id) > 1;
+
+--42
+SELECT s.first_name, s.last_name, c.course_name, e.grade
+FROM enrollments e
+JOIN students s ON e.student_id = s.student_id
+JOIN courses c ON e.course_id = c.course_id
+WHERE e.grade > 85
+ORDER BY e.grade DESC;
+
+--43
+SELECT s.first_name, s.last_name, SUM(p.amount) AS total_amount
+FROM students s
+JOIN payments p ON s.student_id = p.student_id
+GROUP BY s.student_id, s.first_name, s.last_name
+HAVING SUM(p.amount) > 20000;
+
+--44
+SELECT c.category, SUM(p.amount) AS total_paid
+FROM payments p
+JOIN enrollments e ON p.student_id = e.student_id
+JOIN courses c ON e.course_id = c.course_id
+WHERE p.payment_status = 'paid'
+GROUP BY c.category;
+
+--45
+SELECT s.first_name, s.last_name, c.course_name, e.status
+FROM enrollments e
+JOIN students s ON e.student_id = s.student_id
+JOIN courses c ON e.course_id = c.course_id
+WHERE e.status = 'active';
+
+--46
+SELECT t.first_name, t.last_name, AVG(c.price) AS avg_course_price
+FROM teachers t
+JOIN courses c ON t.teacher_id = c.teacher_id
+GROUP BY t.teacher_id, t.first_name, t.last_name;
+
+--47
+SELECT s.first_name, s.last_name, COUNT(DISTINCT e.course_id) AS courses_count
+FROM students s
+JOIN enrollments e ON s.student_id = e.student_id
+GROUP BY s.student_id, s.first_name, s.last_name
+ORDER BY courses_count DESC;
+
+--48
+SELECT c.course_name, COUNT(e.enrollment_id) AS completed_count
+FROM courses c
+JOIN enrollments e ON c.course_id = e.course_id
+WHERE e.status = 'completed'
+GROUP BY c.course_id, c.course_name
+ORDER BY completed_count DESC;
+
+--49
+SELECT s.first_name, s.last_name, p.amount, p.payment_date, p.payment_status
+FROM students s
+JOIN payments p ON s.student_id = p.student_id
+WHERE p.payment_status = 'pending'
+ORDER BY p.payment_date;
+
+--50
+SELECT s.first_name, s.last_name, c.course_name, t.first_name AS teacher_first_name, t.last_name AS teacher_last_name
+FROM enrollments e
+JOIN students s ON e.student_id = s.student_id
+JOIN courses c ON e.course_id = c.course_id
+JOIN teachers t ON c.teacher_id = t.teacher_id
+WHERE e.status = 'active';
